@@ -1,0 +1,182 @@
+:root {
+  --rosa: #ff6b81;
+  --rosa-escuro: #e4546c;
+  --verde: #1f7a1f;
+  --verde-hover: #166316;
+  --vermelho: #b00020;
+  --vermelho-hover: #8c0019;
+  --texto: #1f2937;
+  --fundo: #f4f6f8;
+  --branco: #ffffff;
+  --borda: #d8dee4;
+  --sombra: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--texto);
+  background: linear-gradient(135deg, #ffe4ec, var(--fundo));
+}
+
+.header {
+  background: var(--rosa);
+  color: var(--branco);
+  text-align: center;
+  padding: 24px 16px;
+  box-shadow: var(--sombra);
+}
+
+.header h1 {
+  margin: 0 0 8px;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.95;
+}
+
+.container {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.destaque {
+  background: #e8f5e9;
+}
+
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--branco);
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 3px solid rgba(255, 107, 129, 0.25);
+  outline-offset: 2px;
+}
+
+button {
+  background: var(--verde);
+  color: var(--branco);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+button:hover {
+  background: var(--verde-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+button.secondary:hover {
+  background: #4b5563;
+}
+
+.lista-pedidos {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.lista-pedidos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.lista-pedidos li:hover {
+  background: #eefbf8;
+}
+
+.info-pedido {
+  line-height: 1.5;
+}
+
+.btn-excluir {
+  background: var(--vermelho);
+  min-width: 52px;
+}
+
+.btn-excluir:hover {
+  background: var(--vermelho-hover);
+}
+
+.estado-vazio {
+  color: #6b7280;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .card-header,
+  .lista-pedidos li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

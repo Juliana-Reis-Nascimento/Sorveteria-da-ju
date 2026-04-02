@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema simples para cadastro de clientes e pedidos da Sorveteria da Ju.">
+  <title>Sorveteria da Ju</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>🍦 Sorveteria da Ju</h1>
+    <p>Cadastro de clientes, pedidos e controle básico do caixa.</p>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="titulo-cliente">
+      <h2 id="titulo-cliente">👤 Cliente</h2>
+      <label for="nome">Nome do cliente</label>
+      <input type="text" id="nome" placeholder="Ex.: Juliana Reis">
+
+      <label for="telefone">Telefone</label>
+      <input type="text" id="telefone" placeholder="Ex.: (11) 99999-9999">
+
+      <button id="btnCadastrar" type="button">Cadastrar</button>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido">🧾 Novo Pedido</h2>
+
+      <label for="clienteSelect">Cliente</label>
+      <select id="clienteSelect"></select>
+
+      <label for="tamanho">Tamanho do copo</label>
+      <select id="tamanho">
+        <option value="">Selecione um tamanho</option>
+        <option value="Pequeno" data-valor="5">Pequeno - R$ 5,00</option>
+        <option value="Médio" data-valor="8">Médio - R$ 8,00</option>
+        <option value="Grande" data-valor="12">Grande - R$ 12,00</option>
+      </select>
+
+      <label for="produto">Sabor</label>
+      <input type="text" id="produto" placeholder="Ex.: Chocolate">
+
+      <button id="btnAdicionarPedido" type="button">Adicionar pedido</button>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-pedidos">
+      <div class="card-header">
+        <h2 id="titulo-pedidos">📋 Pedidos</h2>
+        <button id="btnLimparPedidos" type="button" class="secondary">Limpar tudo</button>
+      </div>
+      <ul id="listaPedidos" class="lista-pedidos"></ul>
+      <p id="estadoVazio" class="estado-vazio">Nenhum pedido cadastrado ainda.</p>
+    </section>
+
+    <section class="card destaque" aria-labelledby="titulo-caixa">
+      <h2 id="titulo-caixa">💰 Caixa</h2>
+      <p>Total do dia: <strong>R$ <span id="total">0,00</span></strong></p>
+      <small>*Neste projeto, o total considera os pedidos salvos no navegador.</small>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
